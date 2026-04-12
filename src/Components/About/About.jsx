@@ -1,49 +1,77 @@
-import "./About.scss"
+import "./About.scss";
 import theme_pattern from "../../assets/theme_pattern.svg";
 import profile_img from "../../assets/about_profile.svg";
 
-const About = () => {
-    return (
-        <div id="about" className="about" >
-            <div className="about-title">
-                <h1>About me</h1>
-                <img src={theme_pattern} alt="" />
-            </div>
-            <div className="about-sections">
-                <div className="about-left">
-                    <img src={profile_img} alt="" />
-                </div>
-                <div className="about-right">
-                    <div className="about-para">
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat ut numquam delectus quidem quo at iusto facere cum esse, distinctio nam quos?</p>
-                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam aliquam nostrum voluptatum repudiandae cum, rem earum? In natus illo laboriosam.</p>
-                    </div>
-                    <div className="about-skills">
-                        <div className="about-skill"><p>HTML & CSS </p><hr style={{width:"50%"}} /></div>
-                        <div className="about-skill"><p>React Js </p><hr style={{width:"70%"}} /></div>
-                        <div className="about-skill"><p>JavaScript </p><hr style={{width:"60%"}} /></div>
-                        <div className="about-skill"><p>Next Js </p><hr style={{width:"50%"}} /></div>
-                    </div>
-                </div>
-            </div>
-            <div className="about-achievements">
-                <div className="about-achievement">
-                    <h1>10+</h1>
-                    <p>YEARS OF EXPRIENCE</p>
-                </div>
-                <hr />
-                <div className="about-achievement">
-                    <h1>185+</h1>
-                    <p>PROJECTS COMPLETED</p>
-                </div>
-                <hr />
-                <div className="about-achievement">
-                    <h1>1500+</h1>
-                    <p>HAPPY CLIENTS</p>
-                </div>
-            </div>
-        </div>
-    )
-}
+const skills = [
+  { name: "HTML & CSS", level: 90 },
+  { name: "React Js", level: 85 },
+  { name: "JavaScript", level: 80 },
+  { name: "Next Js", level: 75 },
+];
 
-export default About ;
+const About = () => {
+  return (
+    <div id="about" className="about">
+      {/* TITLE */}
+      <div className="about-title">
+        <h1>About Me</h1>
+        <img src={theme_pattern} alt="pattern" />
+      </div>
+
+      {/* CONTENT */}
+      <div className="about-sections">
+        <div className="about-left">
+          <img src={profile_img} alt="profile" />
+        </div>
+
+        <div className="about-right">
+          <div className="about-para">
+            <p>
+              I am a passionate frontend developer focused on building modern,
+              responsive and high-performance web applications using React.
+            </p>
+            <p>
+              I enjoy turning complex problems into simple, beautiful and
+              intuitive solutions that deliver great user experiences.
+            </p>
+          </div>
+
+          {/* SKILLS */}
+          <div className="about-skills">
+            {skills.map((skill) => (
+              <div key={skill.name} className="about-skill">
+                <p>{skill.name}</p>
+                <div className="skill-bar">
+                  <div
+                    className="skill-progress"
+                    style={{ width: `${skill.level}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ACHIEVEMENTS */}
+      <div className="about-achievements">
+        <div className="about-achievement">
+          <h1>10+</h1>
+          <p>Years Experience</p>
+        </div>
+
+        <div className="about-achievement">
+          <h1>185+</h1>
+          <p>Projects Completed</p>
+        </div>
+
+        <div className="about-achievement">
+          <h1>1500+</h1>
+          <p>Happy Clients</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default About;

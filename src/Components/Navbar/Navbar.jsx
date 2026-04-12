@@ -1,63 +1,84 @@
 import "./Navbar.scss";
 import logo from "../../assets/logo.svg";
 import underline from "../../assets/nav_underline.svg";
-import { useRef, useState } from "react";
-import menu_open from "../../assets/menu_open.svg"
-import menu_close from "../../assets/menu_close.svg"
+import { useEffect, useState } from "react";
+import menu_open from "../../assets/menu_open.svg";
+import menu_close from "../../assets/menu_close.svg";
 
 const Navbar = () => {
-  const [menu, setMenu] = useState("home");
-  const menuRef = useRef();
+  const [active, setActive] = useState("home");
+  const [isOpen, setIsOpen] = useState(false);
 
-  const openMenu = () => {
-    menuRef.current.style.right = "0" ;
-  }
-  const closeMenu = () => {
-    menuRef.current.style.right = "-350px" ;
-  }
+  const sections = ["home", "about", "services", "work", "contact"];
 
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
     if (section) {
       section.scrollIntoView({ behavior: "smooth" });
-      setMenu(id);
+      setActive(id);
+      setIsOpen(false);
     }
-};
+  };
+
+  // 🔥 SCROLL SPY (important part)
+  useEffect(() => {
+    const handleScroll = () => {
+      let current = "home";
+
+      sections.forEach((sectionId) => {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          const rect = section.getBoundingClientRect();
+
+          if (rect.top <= 150 && rect.bottom >= 150) {
+            current = sectionId;
+          }
+        }
+      });
+
+      setActive(current);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div className="navbar">
-      <img src={logo} alt="" />
-      <img src={menu_open} onClick={openMenu} alt="" className="nav-mob-open" />
+      <img src={logo} alt="logo" />
 
-      <ul ref={menuRef} className="nav-menu">
-        <img src={menu_close} onClick={closeMenu} alt="" className="nav-mob-close" />
-        <li onClick={() => scrollToSection("home")}>
-          Home
-          {menu === "home" && <img src={underline} alt="" />}
-        </li>
+      <img
+        src={menu_open}
+        className="nav-mob-open"
+        onClick={() => setIsOpen(true)}
+        alt=""
+      />
 
-        <li onClick={() => scrollToSection("about")}>
-          About Me
-          {menu === "about" && <img src={underline} alt="" />}
-        </li>
+      <ul className={`nav-menu ${isOpen ? "open" : ""}`}>
+        <img
+          src={menu_close}
+          className="nav-mob-close"
+          onClick={() => setIsOpen(false)}
+          alt=""
+        />
 
-        <li onClick={() => scrollToSection("services")}>
-          Services
-          {menu === "services" && <img src={underline} alt="" />}
-        </li>
+        {sections.map((item) => (
+          <li key={item} onClick={() => scrollToSection(item)}>
+            {item.charAt(0).toUpperCase() + item.slice(1)}
 
-        <li onClick={() => scrollToSection("work")}>
-          Portfolio
-          {menu === "work" && <img src={underline} alt="" />}
-        </li>
-
-        <li onClick={() => scrollToSection("contact")}>
-          Contact
-          {menu === "contact" && <img src={underline} alt="" />}
-        </li>
+            {active === item && (
+              <img src={underline} alt="active" />
+            )}
+          </li>
+        ))}
       </ul>
 
-      <div onClick={() => scrollToSection("contact")} className="nav-connect">Connect With Me</div>
+      <div
+        className="nav-connect"
+        onClick={() => scrollToSection("contact")}
+      >
+        Connect With Me
+      </div>
     </div>
   );
 };
